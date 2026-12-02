@@ -1,0 +1,7 @@
+FROM python:3.12-slim
+RUN pip install --no-cache-dir pytest
+WORKDIR /app
+COPY calculos.py dados.py server_dados.py dashboard_logic.py dashboard.py ./
+COPY static static/
+COPY test_calculos.py test_dados.py test_dashboard.py ./
+CMD ["pytest", "-v"]

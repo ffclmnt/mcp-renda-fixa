@@ -1,0 +1,31 @@
+name: testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - name: Rodar os testes
+        working-directory: calculadora
+        run: pytest -v
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: pytest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir as imagens
+        working-directory: calculadora
+        run: |
+          docker build -t mcp-calculadora .
+          docker build -f Dockerfile.dados -t mcp-dados .
+          docker build -f Dockerfile.dashboard -t mcp-dashboard .

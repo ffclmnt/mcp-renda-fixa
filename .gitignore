@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Dados baixados (a ANBIMA tem termos de uso próprios: não publique os arquivos)
+vna/*
+!vna/.gitkeep
+
+# Segredos e configuração local: nunca vão para o GitHub
+.env
+.env.*
+!.env.example
+claude_desktop_config.json
+*.pem
+*.key
+
+# Editor e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

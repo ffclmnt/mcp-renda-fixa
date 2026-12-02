@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quanto vale seu título hoje</title>
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+  <div class="pagina">
+    <aside class="controles" aria-label="Parâmetros">
+      <h1>Quanto vale seu título hoje</h1>
+
+      <div class="campo">
+        <label for="titulo">Título</label>
+        <select id="titulo"><option value="">Digitar manualmente</option></select>
+        <span class="nota">Taxas do Tesouro de <span id="data-base">-</span></span>
+      </div>
+
+      <div class="campo">
+        <label for="taxa">Taxa de mercado (% ao ano)</label>
+        <input id="taxa" type="text" inputmode="decimal" placeholder="13,84">
+        <span class="nota" id="nota-taxa" hidden>Na Selic, é só o ágio sobre a taxa Selic. O rendimento é a Selic mais esse ágio.</span>
+        <span class="atalhos">
+          <button type="button" id="usar-venda" hidden></button>
+          <button type="button" id="usar-compra" hidden></button>
+        </span>
+      </div>
+
+      <div class="campo">
+        <label for="quantidade">Quantos títulos você tem</label>
+        <input id="quantidade" type="text" inputmode="decimal" value="1">
+      </div>
+
+      <div class="campo">
+        <label for="taxa-compra" id="rotulo-compra">Taxa que você pagou (% ao ano)</label>
+        <input id="taxa-compra" type="text" inputmode="decimal" placeholder="Opcional">
+        <span class="nota">Informe para ver o ganho ou a perda de marcação.</span>
+      </div>
+
+      <details class="ajustes">
+        <summary>Ajustes finos</summary>
+        <div class="campo">
+          <label for="tipo">Tipo de título</label>
+          <select id="tipo">
+            <option value="LTN">LTN (Prefixado)</option>
+            <option value="NTN-F">NTN-F (Prefixado c/ juros)</option>
+            <option value="NTN-B-PRINCIPAL">NTN-B Principal (IPCA+)</option>
+            <option value="NTN-B">NTN-B (IPCA+ c/ juros)</option>
+            <option value="LFT">LFT (Selic)</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="vencimento">Vencimento</label>
+          <input id="vencimento" type="date">
+        </div>
+        <div class="campo" id="campo-vna" hidden>
+          <label for="vna">VNA (R$)</label>
+          <input id="vna" type="text" inputmode="decimal">
+          <span class="nota" id="nota-vna"></span>
+        </div>
+        <div class="campo">
+          <label for="liquidacao">Data da simulação</label>
+          <input id="liquidacao" type="date">
+          <span class="nota">Em branco, usa hoje.</span>
+        </div>
+      </details>
+    </aside>
+
+    <main class="conteudo">
+      <p id="avisos" class="avisos" role="status"></p>
+      <p id="erro" class="erro" role="alert" hidden></p>
+
+      <section id="resultado" aria-label="Resultado" hidden>
+        <p class="rotulo">Valor hoje</p>
+        <p class="valor" id="r-total">-</p>
+        <p class="delta" id="r-sub"></p>
+
+        <dl class="numeros">
+          <div><dt>1 título</dt><dd id="r-pu">-</dd></div>
+          <div id="cartao-mtm" hidden><dt>Marcação a mercado</dt><dd id="r-mtm">-</dd><dd class="nota" id="r-mtm-sub"></dd></div>
+          <div><dt>Duration modificada</dt><dd id="r-dur">-</dd><dd class="nota" id="r-dur-sub"></dd></div>
+        </dl>
+
+        <div class="grafico" id="grafico-caixa">
+          <svg id="grafico" viewBox="0 0 640 280" role="img" aria-labelledby="grafico-titulo"></svg>
+          <div id="dica" class="dica" hidden></div>
+          <div class="deslizante">
+            <label for="choque">E se a taxa mudar? <output id="choque-valor">0,00 p.p.</output></label>
+            <input id="choque" type="range" min="-3" max="3" step="0.25" value="0">
+          </div>
+        </div>
+        <p class="nota" id="grafico-titulo">Quanto maior a taxa, menor o valor do título.</p>
+        <details>
+          <summary>Dados do gráfico em tabela</summary>
+          <table id="tabela-curva"><thead><tr><th scope="col">Taxa (% a.a.)</th><th scope="col" class="num">Valor total</th></tr></thead><tbody></tbody></table>
+        </details>
+
+        <details class="pagamentos">
+          <summary id="resumo-pagamentos">Pagamentos futuros</summary>
+          <p class="nota" id="nota-cronograma"></p>
+          <table id="tabela-pagamentos"><thead><tr><th scope="col">Data</th><th scope="col">Tipo</th><th scope="col" class="num">Por título</th><th scope="col" class="num">Total</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+        </details>
+      </section>
+
+      <details class="rodape">
+        <summary>Como ler este número</summary>
+        <p>Valor bruto, sem imposto de renda nem taxas, e não é recomendação de investimento. A perda ou o ganho de marcação só se realiza se você vender antes do vencimento; segurando até lá, vale a taxa que você contratou. As taxas são as de referência do Tesouro Transparente e o VNA vem do arquivo da ANBIMA (o da NTN-B é uma projeção). Sem os truncamentos oficiais, o valor pode diferir em centavos do Tesouro Direto.</p>
+      </details>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
